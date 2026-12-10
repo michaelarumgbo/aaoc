@@ -83,3 +83,41 @@ export const createConsultation = async ({
 
   return { client, consultation: consultation.rows[0] };
 };
+
+export const getConsultation = async (id) => {
+  // get consultation
+  const { rows: consultationRow } = await pool.query(
+    `
+        SELECT
+        c.id as id,
+        client.id AS client_id,
+        staff.id AS staff_id,
+        staff.firstname AS staff_firstname,
+        staff.lastname AS staff_lastname,
+        s.service AS service
+        FROM consultations AS c
+        INNER JOIN users AS client
+        ON c.client_id = client.id
+        LEFT JOIN users AS staff
+        ON c.staff_id = staff.id
+        INNER JOIN services AS s
+        ON c.service_id = s.id
+        WHERE c.id =  $1;
+    `,
+    [id],
+  );
+  if (consultationRow.length === 0) {
+    throw new NotFoundError("Consultation not found!.");
+  }
+
+  const consultation = consultationRow[0];
+
+  // get messages
+  const msgQuery = `
+    SELECT id, sender_id, message, created_at FROM messages WHERE consultation_id = $1 ORDER BY created_at ASC
+  `;
+
+  const { rows: msgRows } = await pool.query(msgQuery, [consultation.id]);
+
+  return { ...consultation, messages: msgRows };
+};
