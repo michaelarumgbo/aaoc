@@ -2,7 +2,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 CREATE TABLE IF NOT EXISTS users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
-    email VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
     firstname VARCHAR(50) NOT NULL,
     lastname VARCHAR(50) NOT NULL,
     password VARCHAR(255),
@@ -16,7 +16,6 @@ CREATE TABLE IF NOT EXISTS users (
     ),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    CONSTRAINT uq_users_email_fullname UNIQUE (email, firstname, lastname),
     CONSTRAINT chk_users_password CHECK (
         (
             role = 'client'
@@ -32,5 +31,3 @@ CREATE TABLE IF NOT EXISTS users (
         )
     )
 );
-
-CREATE INDEX IF NOT EXISTS idx_users_email ON users (email);

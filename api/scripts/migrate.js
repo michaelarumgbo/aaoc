@@ -29,7 +29,7 @@ async function runMigrations() {
     await client.query(`
             CREATE TABLE IF NOT EXISTS schema_migrations (
                 filename VARCHAR(255) PRIMARY KEY,
-                applied_at TIMESTAMPZ NOT NULL DEFAULT NOW()
+                applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             ) 
         `);
 
@@ -61,7 +61,10 @@ async function runMigrations() {
       try {
         await client.query("BEGIN");
         await client.query(sql);
-        await client.query("INSERT INTO (filename) VALUES ($1)", [file]);
+        await client.query(
+          "INSERT INTO schema_migrations (filename) VALUES ($1)",
+          [file],
+        );
         await client.query("COMMIT");
 
         console.log(`Successfully applied: ${file}`);
@@ -79,10 +82,10 @@ async function runMigrations() {
         : `Completed ${newlyAppliedCount} new migration(s)`,
     );
   } catch (error) {
-    console.error("Migration process aborted:", error.message);
+    console.error("Migration process aborted:", error);
     process.exitCode = 1;
   } finally {
-    await cliend.end();
+    await client.end();
   }
 }
 

@@ -4,5 +4,5 @@ CREATE TABLE IF NOT EXISTS consultations (
     client_id UUID REFERENCES users (id) ON DELETE RESTRICT,
     staff_id UUID REFERENCES users (id) ON DELETE RESTRICT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
