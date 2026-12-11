@@ -121,3 +121,17 @@ export const getConsultation = async (id) => {
 
   return { ...consultation, messages: msgRows };
 };
+
+export const closeConsultation = async (id) => {
+  const sql = `
+    UPDATE consultations
+    SET status = $1, updated_at = NOW()
+    WHERE id = $2 AND status = $3
+  `;
+  const { rowCount } = await pool.query(sql, ["closed", id, "open"]);
+  if (rowCount === 0) {
+    throw new NotFoundError("Consultation not found or closed already");
+  }
+
+  return { message: "Consultation closed successfully" };
+};

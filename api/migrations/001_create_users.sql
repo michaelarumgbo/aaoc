@@ -14,6 +14,9 @@ CREATE TABLE IF NOT EXISTS users (
             'client'
         )
     ),
+    status VARCHAR(10) NOT NULL DEFAULT 'active' CHECK (
+        status IN ('active', 'inactive')
+    ),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_users_password CHECK (
