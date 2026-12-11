@@ -8,6 +8,7 @@ import redis from "./config/redis.js";
 import pool from "./config/db.js";
 import { NotFoundError } from "./error";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
+import generalRouter from "./routes/index.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -75,6 +76,7 @@ app.get(`${base_url}/health`, async (req, res) => {
     },
   });
 });
+app.use(base_url, generalRouter);
 
 // not found and error handler
 app.use((req, res, next) => next(NotFoundError("Route Not Found")));

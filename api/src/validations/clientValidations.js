@@ -33,7 +33,7 @@ export const createConsultationSchema = z.object({
   ),
 });
 
-export const createBooking = z.object({
+export const createBookingSchema = z.object({
   firstname: z
     .string("Firstname is required")
     .trim()
