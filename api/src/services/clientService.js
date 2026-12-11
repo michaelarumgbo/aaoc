@@ -26,7 +26,7 @@ export const createConsultation = async ({
   const consultationQuery = `
         INSERT INTO consultations (service_id, client_id)
         VALUES ($1, $2)
-        RETURNING *
+        RETURNING id
     `;
 
   // retrieve service id
@@ -53,7 +53,7 @@ export const createConsultation = async ({
     const clientQuery = `
         INSERT INTO users (email, firstname, lastname, role)
         VALUES ($1, $2, $3, $4)
-        RETURNING *
+        RETURNING id email, firstname, lastname, role
     `;
 
     const clientPool = await pool.connect();
@@ -82,10 +82,10 @@ export const createConsultation = async ({
     }
   }
 
-  return { client, consultation: consultation.rows[0] };
+  return { client: client, id: consultation.rows[0].id, service: service };
 };
 
-export const getConsultation = async (id) => {
+export const getConsultation = async (consultationId, clientId) => {
   // get consultation
   const { rows: consultationRow } = await pool.query(
     `
@@ -103,9 +103,9 @@ export const getConsultation = async (id) => {
         ON c.staff_id = staff.id
         INNER JOIN services AS s
         ON c.service_id = s.id
-        WHERE c.id =  $1;
+        WHERE c.id =  $1 AND client.id = $2;
     `,
-    [id],
+    [consultationId, clientId],
   );
   if (consultationRow.length === 0) {
     throw new NotFoundError("Consultation not found!.");
@@ -123,13 +123,18 @@ export const getConsultation = async (id) => {
   return { ...consultation, messages: msgRows };
 };
 
-export const closeConsultation = async (id) => {
+export const closeConsultation = async (consultationId, clientId) => {
   const sql = `
     UPDATE consultations
     SET status = $1, updated_at = NOW()
-    WHERE id = $2 AND status = $3
+    WHERE id = $2 AND status = $3 AND client_id = $4
   `;
-  const { rowCount } = await pool.query(sql, ["closed", id, "open"]);
+  const { rowCount } = await pool.query(sql, [
+    "closed",
+    consultationId,
+    "open",
+    clientId,
+  ]);
   if (rowCount === 0) {
     throw new NotFoundError("Consultation not found or closed already");
   }
