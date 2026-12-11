@@ -173,7 +173,7 @@ export const createBooking = async ({
     `
       INSERT INTO bookings (email, firstname, lastname, service_id, booking_date, booking_time, platform)
       VALUES ($1, $2, $3, $4, $5, $6, $7)
-      RETURNING email, firstname, lastname, service_id, booking_date, booking_time, platform
+      RETURNING email, firstname, lastname, booking_date, booking_time, platform
     `,
     [
       email,

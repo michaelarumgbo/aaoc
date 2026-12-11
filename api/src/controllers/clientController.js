@@ -24,10 +24,32 @@ export const createConsultationController = async (req, res) => {
 };
 
 // create booking
-export const createBookingController = async (req, res) => {};
+export const createBookingController = async (req, res) => {
+  const booking = await clientService.createBooking(req.body);
+
+  res
+    .status(STATUS_CODES.CREATED)
+    .json({ message: "Booking made successfully", booking });
+};
 
 // get consultation
-export const getConsultationController = async (req, res) => {};
+export const getConsultationController = async (req, res) => {
+  const consultation = await clientService.getConsultation(
+    req.consultationId,
+    req.clientId,
+  );
+
+  res
+    .status(STATUS_CODES.SUCCESS)
+    .json({ message: "Request Successful", consultation });
+};
 
 // close consultation
-export const closeConsultationController = async (req, res) => {};
+export const closeConsultationController = async (req, res) => {
+  const { message } = await clientService.closeConsultation(
+    req.consultationId,
+    req.clientId,
+  );
+
+  res.status(STATUS_CODES.SUCCESS).json({ message });
+};

@@ -7,3 +7,5 @@ Make sure the frontend sends an ISO 8601 timestamp with an explicit timezone.
 
 
 add timezone booking 
+
+add email handler for sending emails after booking, when time approaches for booking
