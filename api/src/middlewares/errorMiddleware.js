@@ -29,7 +29,7 @@ export default function errorMiddleware(err, req, res, next) {
 
   if (err?.code === "23505") {
     return res.status(409).json({
-      error: "A record with the provided information already exists.",
+      error: "A record with the provided information already exists. Try Again",
     });
   }
 

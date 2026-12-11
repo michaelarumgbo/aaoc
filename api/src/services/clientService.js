@@ -1,6 +1,7 @@
 import pool from "../config/db.js";
 import {
   BadRequestError,
+  ConflictError,
   NotFoundError,
   UnProcessableEntityError,
 } from "../error.js";
@@ -145,6 +146,14 @@ export const createBooking = async ({
   booking_time,
   platform,
 }) => {
+  // check if date is already taken
+  const day = await pool.query(
+    "SELECT 1 FROM bookings WHERE booking_date = $1",
+    [booking_date],
+  );
+  if (day.rowCount > 0) {
+    throw new ConflictError("Date already booked");
+  }
   // fetch serviceId
   const { rows: serviceRows } = await pool.query(
     `SELECT id FROM services WHERE service = $1`,
