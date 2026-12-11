@@ -135,3 +135,42 @@ export const closeConsultation = async (id) => {
 
   return { message: "Consultation closed successfully" };
 };
+
+export const createBooking = async ({
+  email,
+  firstname,
+  lastname,
+  service,
+  booking_date,
+  booking_time,
+  platform,
+}) => {
+  // fetch serviceId
+  const { rows: serviceRows } = await pool.query(
+    `SELECT id FROM services WHERE service = $1`,
+    [service],
+  );
+  if (serviceRows.length === 0) {
+    throw new NotFoundError("Service does not exist");
+  }
+  const serviceId = serviceRows[0].id;
+
+  const { rows: booking } = await pool.query(
+    `
+      INSERT INTO bookings (email, firstname, lastname, service_id, booking_date, booking_time, platform)
+      VALUES ($1, $2, $3, $4, $5, $6, $7)
+      RETURNING email, firstname, lastname, service_id, booking_date, booking_time, platform
+    `,
+    [
+      email,
+      firstname,
+      lastname,
+      serviceId,
+      booking_date,
+      booking_time,
+      platform,
+    ],
+  );
+
+  return { ...booking[0], service: service };
+};

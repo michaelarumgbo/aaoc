@@ -1,2 +1,9 @@
 Agent rating
 Admin Pages
+
+
+Also consider timezone handling. 
+Make sure the frontend sends an ISO 8601 timestamp with an explicit timezone.
+
+
+add timezone booking 
