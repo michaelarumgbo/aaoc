@@ -41,7 +41,7 @@ export const getConsultationController = async (req, res) => {
 
   res
     .status(STATUS_CODES.SUCCESS)
-    .json({ message: "Request Successful", consultation });
+    .json({ message: "Request successful", consultation });
 };
 
 // close consultation
