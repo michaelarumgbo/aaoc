@@ -10,3 +10,5 @@ export const STATUS_CODES = {
   CONFLICT: 409,
   UNPROCESSABLE_ENTITY: 422,
 };
+
+export const BCRYPT_SALT_ROUNDS = 13;

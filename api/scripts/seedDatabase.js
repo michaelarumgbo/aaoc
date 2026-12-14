@@ -2,6 +2,7 @@
 import PG from "pg";
 import "dotenv/config";
 import bcrypt from "bcrypt";
+import { BCRYPT_SALT_ROUNDS } from "../src/constants.js";
 
 const { Client } = PG;
 
@@ -78,7 +79,10 @@ async function seedDB() {
         INSERT INTO users ( email, firstname, lastname, password, role)
         VALUES ($1, 'AAOC', 'ADMIN', $2, 'admin');
       `;
-        const password = await bcrypt.hash(process.env.ADMIN_PASSWORD, 13);
+        const password = await bcrypt.hash(
+          process.env.ADMIN_PASSWORD,
+          BCRYPT_SALT_ROUNDS,
+        );
         await client.query(adminQuery, [process.env.ADMIN_EMAIL, password]);
         console.log("Successfully seeded admin account");
       } else {
