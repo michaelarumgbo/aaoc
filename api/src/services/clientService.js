@@ -126,7 +126,7 @@ export const getConsultation = async (consultationId, clientId) => {
 export const closeConsultation = async (consultationId, clientId) => {
   const sql = `
     UPDATE consultations
-    SET status = $1, updated_at = NOW()
+    SET status = $1, updated_at = NOW(), closed_by = $4
     WHERE id = $2 AND status = $3 AND client_id = $4
   `;
   const { rowCount } = await pool.query(sql, [
