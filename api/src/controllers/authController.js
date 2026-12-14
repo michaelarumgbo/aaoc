@@ -13,10 +13,18 @@ export const loginController = async (req, res) => {
 export const logoutController = async (req, res) => {
   const { message } = await authService.logout(req.hashedRefreshToken);
 
-  clearCookie(res, "accessToken", 60 * 60 * 1000);
-  clearCookie(res, "refreshToken", 7 * 24 * 60 * 60 * 1000);
+  clearCookie(res, "accessToken");
+  clearCookie(res, "refreshToken");
 
   res.status(STATUS_CODES.SUCCESS).json({ message });
 };
-export const refreshAccessTokenController = async (req, res) => {};
+export const refreshAccessTokenController = async (req, res) => {
+  const accessToken = await authService.refreshAccessToken({
+    id: req.user.id,
+    email: req.user.email,
+  });
+
+  sendCookie(res, accessToken, "accessToken", 60 * 60 * 1000);
+  res.status(STATUS_CODES.SUCCESS).json({ message: "Access token refreshed" });
+};
 export const getMeController = async (req, res) => {};

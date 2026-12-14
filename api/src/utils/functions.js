@@ -27,9 +27,8 @@ export const sendCookie = (res, data, name, maxAge = 24 * 60 * 60 * 1000) =>
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
   });
-export const clearCookie = (res, name, maxAge = 24 * 60 * 60 * 1000) =>
+export const clearCookie = (res, name) =>
   res.clearCookie(`${name}`, {
-    maxAge: maxAge,
     signed: true,
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
