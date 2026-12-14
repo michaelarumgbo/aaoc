@@ -1,12 +1,50 @@
 import jwt from "jsonwebtoken";
-import { UnAuthourizedError } from "../error";
+import { UnAuthourizedError } from "../error.js";
+import { getMe } from "../services/authService.js";
+import { hashToken } from "../utils/functions.js";
 
-const accessSceret = process.env.JWT_ACCESS_SECRET;
-export const authMiddleware = async (req, res, next) => {};
+const accessSecret = process.env.JWT_ACCESS_SECRET;
+const refreshSecret = process.env.JWT_REFRESH_SECRET;
+
+export const authMiddleware = async (req, res, next) => {
+  const accessToken = req.signedCookies.accessToken;
+  const refreshToken = req.signedCookies.refreshToken;
+  if (!accessToken || !refreshToken)
+    throw new UnAuthourizedError("Tokens are required");
+  const payload = jwt.verify(accessToken, accessSecret); // throws error via errorMiddleware
+  const hashedRefreshToken = hashToken(refreshToken);
+  const { user } = await getMe(payload.id, hashedRefreshToken);
+  req.user = user;
+  next();
+};
+export const authRefreshMiddleware = async (req, res, next) => {
+  const accessToken = req.signedCookies.accessToken;
+  const refreshToken = req.signedCookies.refreshToken;
+  if (!accessToken || !refreshToken)
+    throw new UnAuthourizedError("Tokens are required");
+  const payload = jwt.verify(refreshToken, refreshSecret); // throws error via errorMiddleware
+  const hashedRefreshToken = hashToken(refreshToken);
+  const { user } = await getMe(payload.id, hashedRefreshToken);
+  req.user = user;
+  next();
+};
+export const authorise =
+  (...roles) =>
+  (req, res, next) => {
+    const user = req.user;
+
+    if (!roles.includes(user.role))
+      throw new UnAuthourizedError(
+        `Invalid role. ${roles.join(", ")} only route`,
+      );
+
+    next();
+  };
+
 export const clientMiddleware = async (req, res, next) => {
   const sessionId = req.signedCookies.sessionId;
   if (!sessionId) throw new UnAuthourizedError("SessionId cookie is required");
-  const payload = jwt.verify(sessionId, accessSceret); // throws error via errorMiddleware
+  const payload = jwt.verify(sessionId, accessSecret); // throws error via errorMiddleware
   req.consultationId = payload.consultationId;
   req.clientId = payload.clientId;
   next();
