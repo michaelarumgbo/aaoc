@@ -15,6 +15,7 @@ export const authMiddleware = async (req, res, next) => {
   const hashedRefreshToken = hashToken(refreshToken);
   const { user } = await getMe(payload.id, hashedRefreshToken);
   req.user = user;
+  req.hashedRefreshToken = hashedRefreshToken;
   next();
 };
 export const authRefreshMiddleware = async (req, res, next) => {

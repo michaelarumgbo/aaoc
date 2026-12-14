@@ -1,7 +1,7 @@
 import * as clientService from "../services/clientService.js";
 import { STATUS_CODES } from "../constants.js";
 import crypto from "node:crypto";
-import { newSessionId } from "../utils/functions.js";
+import { clearCookie, newSessionId } from "../utils/functions.js";
 
 // create consultation
 export const createConsultationController = async (req, res) => {
@@ -50,6 +50,8 @@ export const closeConsultationController = async (req, res) => {
     req.consultationId,
     req.clientId,
   );
+
+  clearCookie(res, "sessionId");
 
   res.status(STATUS_CODES.SUCCESS).json({ message });
 };

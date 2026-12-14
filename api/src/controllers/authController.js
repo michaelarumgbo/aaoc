@@ -1,6 +1,6 @@
 import { STATUS_CODES } from "../constants";
 import * as authService from "../services/authService.js";
-import { sendCookie } from "../utils/functions.js";
+import { clearCookie, sendCookie } from "../utils/functions.js";
 
 export const loginController = async (req, res) => {
   const { user, accessToken, refreshToken } = await authService.login(req.body);
@@ -10,6 +10,13 @@ export const loginController = async (req, res) => {
 
   res.status(STATUS_CODES.SUCCESS).json({ message: "Log In Successful", user });
 };
-export const logoutController = async (req, res) => {};
+export const logoutController = async (req, res) => {
+  const { message } = await authService.logout(req.hashedRefreshToken);
+
+  clearCookie(res, "accessToken", 60 * 60 * 1000);
+  clearCookie(res, "refreshToken", 7 * 24 * 60 * 60 * 1000);
+
+  res.status(STATUS_CODES.SUCCESS).json({ message });
+};
 export const refreshAccessTokenController = async (req, res) => {};
 export const getMeController = async (req, res) => {};
