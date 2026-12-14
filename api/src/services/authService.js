@@ -47,7 +47,7 @@ export const login = async ({ email, password }) => {
     [hashedRefreshToken, user.id],
   );
 
-  return { user: { ...user, accessToken, refreshToken } };
+  return { user: user, accessToken, refreshToken };
 };
 export const logout = async (hashedRefreshToken) => {
   const { rowCount } = await pool.query(

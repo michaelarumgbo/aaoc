@@ -18,3 +18,12 @@ export const newSessionId = ({ consultationId, clientId }) =>
 
 export const hashToken = (token) =>
   crypto.createHash("sha256").update(token).digest("hex");
+
+export const sendCookie = (res, data, name, maxAge = 24 * 60 * 60 * 1000) =>
+  res.cookie(`${name}`, data, {
+    maxAge: maxAge,
+    signed: true,
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+  });
