@@ -27,4 +27,9 @@ export const refreshAccessTokenController = async (req, res) => {
   sendCookie(res, accessToken, "accessToken", 60 * 60 * 1000);
   res.status(STATUS_CODES.SUCCESS).json({ message: "Access token refreshed" });
 };
-export const getMeController = async (req, res) => {};
+export const getMeController = async (req, res) => {
+  const user = req.user;
+  res
+    .status(STATUS_CODES.SUCCESS)
+    .json({ message: "Request successfully", user });
+};
