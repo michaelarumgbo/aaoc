@@ -24,7 +24,7 @@ router.post(
   logoutController,
 );
 router.post(
-  "/refresh/token",
+  "/token/refresh",
   authRefreshMiddleware,
   authorise("admin", "agent"),
   refreshAccessTokenController,
