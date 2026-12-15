@@ -32,15 +32,31 @@ export const createAgent = async ({ firstname, lastname }) => {
 };
 
 export const getAgents = async () => {
-  const { rows: agensts } = await pool.query(
-    "SELECT email, firstname, lastname FROM users WHERE role = $1",
-    ["agents"],
+  const { rows: agents } = await pool.query(
+    `SELECT email, firstname, lastname FROM users WHERE role = $1`,
+    ["agent"],
   );
+
+  return { agents };
 };
 
-export const getAgent = async () => {};
+export const getAgent = async (agentID) => {
+  const { rows: agents } = await pool.query(
+    `SELECT email, firstname, lastname FROM users WHERE id = $1 AND role = $2`,
+    [agentID, "agent"],
+  );
 
-export const getClients = async () => {};
+  return { agents };
+};
+
+export const getClients = async () => {
+  const { rows: agents } = await pool.query(
+    `SELECT email, firstname, lastname FROM users WHERE role = $1`,
+    ["client"],
+  );
+
+  return { agents };
+};
 
 export const getClosedConsultations = async () => {};
 
