@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import pool from "../config/db.js";
 import { BCRYPT_SALT_ROUNDS } from "../constants.js";
-import { ConflictError, NotFoundError } from "../error";
+import { ConflictError, NotFoundError } from "../error.js";
 import { generatePassword } from "../utils/functions.js";
 
 const domain = process.env.DOMAIN;
@@ -13,7 +13,10 @@ export const createAgent = async ({ firstname, lastname }) => {
     "SELECT 1 FROM users WHERE email = $1",
     [agentEmail],
   );
-  if (agentRows.length !== 0) throw new ConflictError("Agent already exists");
+  if (agentRows.length !== 0)
+    throw new ConflictError(
+      "Agent already exists(Try another name combination)",
+    );
 
   // create and hash password
   const passoword = generatePassword();
