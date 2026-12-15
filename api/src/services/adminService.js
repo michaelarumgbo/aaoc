@@ -31,7 +31,12 @@ export const createAgent = async ({ firstname, lastname }) => {
   return { agent: { ...agentRow[0], passoword } };
 };
 
-export const getAgents = async () => {};
+export const getAgents = async () => {
+  const { rows: agensts } = await pool.query(
+    "SELECT email, firstname, lastname FROM users WHERE role = $1",
+    ["agents"],
+  );
+};
 
 export const getAgent = async () => {};
 
