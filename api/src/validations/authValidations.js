@@ -1,4 +1,4 @@
-import z from "zod";
+import z, { pipe } from "zod";
 
 export const loginSchema = z.object({
   email: z
@@ -10,4 +10,8 @@ export const loginSchema = z.object({
     .string("Password is required")
     .trim()
     .min(8, "Password must be at least 8 char long."),
+});
+
+const consultationIdSchema = z.object({
+  consultationId: z.string().trim().pipe(z.uuid()),
 });

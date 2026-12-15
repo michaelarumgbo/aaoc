@@ -124,22 +124,44 @@ export const getConsultation = async (consultationId, clientId) => {
 };
 
 export const closeConsultation = async (consultationId, clientId) => {
-  const sql = `
-    UPDATE consultations
-    SET status = $1, updated_at = NOW(), closed_by = $4
-    WHERE id = $2 AND status = $3 AND client_id = $4
-  `;
-  const { rowCount } = await pool.query(sql, [
-    "closed",
-    consultationId,
-    "open",
-    clientId,
-  ]);
-  if (rowCount === 0) {
-    throw new NotFoundError("Consultation not found or closed already");
-  }
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const sql = `
+      SELECT status FROM consultations
+      WHERE id = $1 AND client_id = $2
+      FOR UPDATE
+    `;
 
-  return { message: "Consultation closed successfully" };
+    const { rows: consultationRows } = await client.query(sql, [
+      consultationId,
+      clientId,
+    ]);
+
+    if (consultationRows.length === 0) {
+      throw new NotFoundError("Consultation not found");
+    }
+    if (consultationRows[0].status === "closed") {
+      await client.query("ROLLBACK");
+      return { message: "Consultation is already closed" };
+    }
+    await client.query(
+      `
+      UPDATE consultations
+      SET status = $1, updated_at = NOW(), closed_by = $3
+      WHERE id = $2 AND client_id = $3
+    `,
+      ["closed", consultationId, clientId],
+    );
+    await client.query("COMMIT");
+
+    return { message: "Consultation closed successfully" };
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    await client.release();
+  }
 };
 
 export const createBooking = async ({

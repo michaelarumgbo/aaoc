@@ -1,22 +1,44 @@
 import pool from "../config/db.js";
 
 export const closeConsultation = async (consultationId, agentId) => {
-  const sql = `
-    UPDATE consultations
-    SET status = $1, updated_at = NOW(), closed_by = $4
-    WHERE id = $2 AND status = $3 AND client_id = $4
-  `;
-  const { rowCount } = await pool.query(sql, [
-    "closed",
-    consultationId,
-    "open",
-    agentId,
-  ]);
-  if (rowCount === 0) {
-    throw new NotFoundError("Consultation not found or closed already");
-  }
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const sql = `
+      SELECT status FROM consultations
+      WHERE id = $1 AND staff_id = $2
+      FOR UPDATE
+    `;
 
-  return { message: "Consultation closed successfully" };
+    const { rows: consultationRows } = await client.query(sql, [
+      consultationId,
+      agentId,
+    ]);
+
+    if (consultationRows.length === 0) {
+      throw new NotFoundError("Consultation not found");
+    }
+    if (consultationRows[0].status === "closed") {
+      await client.query("ROLLBACK");
+      return { message: "Consultation is already closed" };
+    }
+    await client.query(
+      `
+      UPDATE consultations
+      SET status = $1, updated_at = NOW(), closed_by = $3
+      WHERE id = $2 AND staff_id = $3
+    `,
+      ["closed", consultationId, agentId],
+    );
+    await client.query("COMMIT");
+
+    return { message: "Consultation closed successfully" };
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    await client.release();
+  }
 };
 export const getConsultation = async (consultationId, agentId) => {
   // get consultation
@@ -24,10 +46,10 @@ export const getConsultation = async (consultationId, agentId) => {
     `
         SELECT
         c.id as id,
-        client.id AS client_id,
         staff.id AS staff_id,
-        staff.firstname AS staff_firstname,
-        staff.lastname AS staff_lastname,
+        client.id AS client_id,
+        client.firstname AS client_firstname,
+        client.lastname AS client_lastname,
         s.service AS service
         FROM consultations AS c
         INNER JOIN users AS client

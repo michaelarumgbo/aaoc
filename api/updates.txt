@@ -9,3 +9,7 @@ Make sure the frontend sends an ISO 8601 timestamp with an explicit timezone.
 add timezone booking 
 
 add email handler for sending emails after booking, when time approaches for booking
+
+handle race condition for closing
+handle race condition for agent accepting
+clear all offers when a client closes a consultation before an agent is assigned
