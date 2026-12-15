@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import pool from "../config/db.js";
 import { BCRYPT_SALT_ROUNDS } from "../constants.js";
-import { ConflictError } from "../error";
+import { ConflictError, NotFoundError } from "../error";
 import { generatePassword } from "../utils/functions.js";
 
 const domain = process.env.DOMAIN;
@@ -40,24 +40,77 @@ export const getAgents = async () => {
   return { agents };
 };
 
-export const getAgent = async (agentID) => {
-  const { rows: agents } = await pool.query(
+export const getAgent = async (agentId) => {
+  const { rows: agentRow } = await pool.query(
     `SELECT email, firstname, lastname FROM users WHERE id = $1 AND role = $2`,
-    [agentID, "agent"],
+    [agentId, "agent"],
   );
 
-  return { agents };
+  if (agentRow.length === 0) throw new NotFoundError("Agent not found");
+  const agent = agentRow[0];
+
+  return { agent };
 };
 
 export const getClients = async () => {
-  const { rows: agents } = await pool.query(
+  const { rows: clients } = await pool.query(
     `SELECT email, firstname, lastname FROM users WHERE role = $1`,
     ["client"],
   );
 
-  return { agents };
+  return { clients };
 };
 
-export const getClosedConsultations = async () => {};
+export const getClosedConsultations = async () => {
+  const sql = `
+        SELECT
+        c.id AS id,
+        staff.firstname AS staff_firstname,
+        staff.lastname AS staff_lastname,
+        client.firstname AS client_firstname,
+        client.lastname AS client_lastname,
+        s.service AS service
+        FROM consultations AS c
+        INNER JOIN users AS client
+        ON c.client_id = client.id
+        LEFT JOIN users AS staff
+        ON c.staff_id = staff.id
+        INNER JOIN services AS s
+        ON c.service_id = s.id
+        WHERE c.status = $1
+    `;
+  const { rows: consultations } = await pool.query(sql, ["closed"]);
 
-export const updateAgent = async () => {};
+  return { consultations };
+};
+
+export const suspendAgent = async (agentId) => {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const { rows: agentRows } = await client.query(
+      `UPDATE users 
+    SET status = $1 
+    WHERE id = $2 AND role = $3 AND status = $4
+    RETURNING id`,
+      ["inactive", agentId, "agent", "active"],
+    );
+
+    if (agentRows.length === 0)
+      throw new NotFoundError("Agent not found or already suspended");
+
+    await client.query(
+      `UPDATE offers 
+      SET expires_at = NOW(), status = $1 
+      WHERE agent_id = $2 AND status = $3`,
+      ["expired", agentId, "pending"],
+    );
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    await client.release();
+  }
+  return { message: "Agent suspended" };
+};
