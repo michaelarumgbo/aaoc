@@ -12,6 +12,6 @@ export const loginSchema = z.object({
     .min(8, "Password must be at least 8 char long."),
 });
 
-const consultationIdSchema = z.object({
+export const consultationIdSchema = z.object({
   consultationId: z.string().trim().pipe(z.uuid()),
 });
