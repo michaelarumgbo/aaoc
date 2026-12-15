@@ -27,6 +27,7 @@ export const sendCookie = (res, data, name, maxAge = 24 * 60 * 60 * 1000) =>
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
   });
+
 export const clearCookie = (res, name) =>
   res.clearCookie(`${name}`, {
     signed: true,
@@ -34,3 +35,5 @@ export const clearCookie = (res, name) =>
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
   });
+
+export const generatePassword = () => crypto.randomBytes(4).toString("hex");

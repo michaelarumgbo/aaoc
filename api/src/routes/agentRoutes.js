@@ -5,11 +5,7 @@ import {
   closeConsultationController,
   getConsultationController,
 } from "../controllers/agentController.js";
-import {
-  authMiddleware,
-  authRefreshMiddleware,
-  authorise,
-} from "../middlewares/auth.js";
+import { authMiddleware, authorise } from "../middlewares/auth.js";
 import { validate } from "../middlewares/validate.js";
 
 const router = express.Router();

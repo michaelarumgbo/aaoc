@@ -1,4 +1,4 @@
-import { STATUS_CODES } from "../constants";
+import { STATUS_CODES } from "../constants.js";
 import * as authService from "../services/authService.js";
 import { clearCookie, sendCookie } from "../utils/functions.js";
 

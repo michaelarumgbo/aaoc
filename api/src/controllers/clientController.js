@@ -1,6 +1,6 @@
+import crypto from "node:crypto";
 import * as clientService from "../services/clientService.js";
 import { STATUS_CODES } from "../constants.js";
-import crypto from "node:crypto";
 import { clearCookie, newSessionId } from "../utils/functions.js";
 
 // create consultation
