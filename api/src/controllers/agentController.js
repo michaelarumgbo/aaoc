@@ -10,3 +10,16 @@ export const closeConsultationController = async (req, res) => {
 
   res.status(STATUS_CODES.SUCCESS).json({ message });
 };
+
+// get consultation
+export const getConsultationController = async (req, res) => {
+  const consultationId = req.params.consultationId;
+  const consultation = await agentService.getConsultation(
+    consultationId,
+    req.user.id,
+  );
+
+  res
+    .status(STATUS_CODES.SUCCESS)
+    .json({ message: "Request successful", consultation });
+};
