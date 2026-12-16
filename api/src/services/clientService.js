@@ -26,7 +26,7 @@ export const createConsultation = async ({
   const consultationQuery = `
         INSERT INTO consultations (service_id, client_id)
         VALUES ($1, $2)
-        RETURNING id
+        RETURNING id, status
     `;
 
   // retrieve service id
@@ -53,7 +53,7 @@ export const createConsultation = async ({
     const clientQuery = `
         INSERT INTO users (email, firstname, lastname, role)
         VALUES ($1, $2, $3, $4)
-        RETURNING id email, firstname, lastname, role
+        RETURNING id, email, firstname, lastname, role
     `;
 
     const clientPool = await pool.connect();
@@ -95,7 +95,8 @@ export const getConsultation = async (consultationId, clientId) => {
         staff.id AS staff_id,
         staff.firstname AS staff_firstname,
         staff.lastname AS staff_lastname,
-        s.service AS service
+        s.service AS service,
+        c.status AS status
         FROM consultations AS c
         INNER JOIN users AS client
         ON c.client_id = client.id

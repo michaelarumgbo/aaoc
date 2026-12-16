@@ -9,6 +9,7 @@ import {
   createAgentController,
   getAgentController,
   getAgentsController,
+  getBookingController,
   getClientsController,
   getClosedCosultationsController,
   suspendAgentController,
@@ -16,6 +17,7 @@ import {
 
 const router = express.Router();
 
+// admin routes
 router.post(
   "/agents",
   authMiddleware,
@@ -24,7 +26,7 @@ router.post(
   createAgentController,
 );
 router.post(
-  "/agents/:agendId/suspend",
+  "/agents/:agentId/suspend",
   authMiddleware,
   authorise("admin", "super-admin"),
   validate({ params: agentIdSchema }),
@@ -40,17 +42,26 @@ router.get(
 router.get(
   "/agents",
   authMiddleware,
-  authorise("admin", "super-admin", getAgentsController),
+  authorise("admin", "super-admin"),
+  getAgentsController,
 );
 router.get(
   "/clients",
   authMiddleware,
-  authorise("admin", "super-admin", getClientsController),
+  authorise("admin", "super-admin"),
+  getClientsController,
 );
 router.get(
   "/consultations",
   authMiddleware,
-  authorise("admin", "super-admin", getClosedCosultationsController),
+  authorise("admin", "super-admin"),
+  getClosedCosultationsController,
+);
+router.get(
+  "/bookings",
+  authMiddleware,
+  authorise("admin", "super-admin"),
+  getBookingController,
 );
 
 export default router;

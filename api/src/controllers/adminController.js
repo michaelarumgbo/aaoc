@@ -26,6 +26,13 @@ export const getAgentsController = async (req, res) => {
     .status(STATUS_CODES.CREATED)
     .json({ message: "Agents Retrieved", agents });
 };
+export const getBookingController = async (req, res) => {
+  const bookings = await adminService.getBookings();
+
+  res
+    .status(STATUS_CODES.CREATED)
+    .json({ message: "Bookings Retrieved", bookings });
+};
 export const getClientsController = async (req, res) => {
   const { clients } = await adminService.getClients();
 

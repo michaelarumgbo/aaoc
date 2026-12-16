@@ -1,6 +1,6 @@
 import z, { ZodError } from "zod";
 import jwt from "jsonwebtoken";
-import { BaseError } from "../errors.js";
+import { BaseError } from "../error.js";
 import { STATUS_CODES } from "../constants.js";
 
 export default function errorMiddleware(err, req, res, next) {

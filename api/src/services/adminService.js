@@ -19,8 +19,8 @@ export const createAgent = async ({ firstname, lastname }) => {
     );
 
   // create and hash password
-  const passoword = generatePassword();
-  const hashedPassword = await bcrypt.hash(passoword, BCRYPT_SALT_ROUNDS);
+  const password = generatePassword();
+  const hashedPassword = await bcrypt.hash(password, BCRYPT_SALT_ROUNDS);
 
   const { rows: agentRow } = await pool.query(
     `
@@ -31,12 +31,12 @@ export const createAgent = async ({ firstname, lastname }) => {
     [agentEmail, firstname, lastname, "agent", hashedPassword],
   );
 
-  return { agent: { ...agentRow[0], passoword } };
+  return { agent: { ...agentRow[0], password } };
 };
 
 export const getAgents = async () => {
   const { rows: agents } = await pool.query(
-    `SELECT email, firstname, lastname FROM users WHERE role = $1`,
+    `SELECT id, email, firstname, lastname, status FROM users WHERE role = $1`,
     ["agent"],
   );
 
@@ -45,7 +45,7 @@ export const getAgents = async () => {
 
 export const getAgent = async (agentId) => {
   const { rows: agentRow } = await pool.query(
-    `SELECT email, firstname, lastname FROM users WHERE id = $1 AND role = $2`,
+    `SELECT id, email, firstname, lastname, status FROM users WHERE id = $1 AND role = $2`,
     [agentId, "agent"],
   );
 
@@ -57,7 +57,7 @@ export const getAgent = async (agentId) => {
 
 export const getClients = async () => {
   const { rows: clients } = await pool.query(
-    `SELECT email, firstname, lastname FROM users WHERE role = $1`,
+    `SELECT id, email, firstname, lastname, status FROM users WHERE role = $1`,
     ["client"],
   );
 
@@ -116,4 +116,25 @@ export const suspendAgent = async (agentId) => {
     await client.release();
   }
   return { message: "Agent suspended" };
+};
+
+export const getBookings = async () => {
+  const sql = `
+    SELECT 
+      b.id, 
+      b.email, 
+      b.firstname, 
+      b.lastname, 
+      s.service, 
+      b.booking_date, 
+      b.booking_time, 
+      b.platform, 
+      b.status
+    FROM bookings AS b
+    INNER JOIN services AS s
+      ON b.service_id = s.id
+    ORDER BY b.created_at DESC
+  `;
+  const { rows: bookings } = await pool.query(sql);
+  return bookings;
 };

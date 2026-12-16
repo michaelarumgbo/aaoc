@@ -83,7 +83,7 @@ export const getMe = async (id, hashedRefreshToken) => {
   const { rows } = await pool.query(
     `
             SELECT 1 FROM refresh_tokens
-            WHERE user_id = $1 AND token_hash = $2 AND expired_at > NOW() AND revoked_at IS NULL
+            WHERE user_id = $1 AND token_hash = $2 AND expires_at > NOW() AND revoked_at IS NULL
         `,
     [id, hashedRefreshToken],
   );

@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS bookings (
     lastname VARCHAR(50) NOT NULL,
     service_id UUID NOT NULL REFERENCES services (id) ON DELETE RESTRICT,
     booking_date DATE NOT NULL UNIQUE,
-    booking_time TIMESTAMP NOT NULL,
+    booking_time TIME NOT NULL,
     platform VARCHAR(20) NOT NULL CHECK (
         platform IN ('meet', 'zoom', 'skype')
     ),

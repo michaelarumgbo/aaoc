@@ -14,7 +14,7 @@ import {
 
 const router = express.Router();
 
-// routes
+// client routes
 router.post(
   "/consultations",
   validate({ body: createConsultationSchema }),

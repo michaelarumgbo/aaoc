@@ -51,6 +51,7 @@ export const getConsultation = async (consultationId, agentId) => {
         client.firstname AS client_firstname,
         client.lastname AS client_lastname,
         s.service AS service
+        c.status AS status
         FROM consultations AS c
         INNER JOIN users AS client
         ON c.client_id = client.id
@@ -76,5 +77,23 @@ export const getConsultation = async (consultationId, agentId) => {
   const { rows: msgRows } = await pool.query(msgQuery, [consultation.id]);
 
   return { ...consultation, messages: msgRows };
+};
+export const getAllConsultations = async (agentId) => {
+  const sql = `
+    SELECT 
+      c.id AS consultationId,
+      client.firstname AS clientFirstname,
+      client.lastname AS clientLastname,
+      c.status AS status,
+      c.created_at AS createdAt
+    FROM consultations AS c
+    INNER JOIN users AS client
+      ON c.client_id = client.id
+    WHERE c.staff_id = $1
+    ORDER BY created_at DESC
+  `;
+  const { rows: consultations } = await pool.query(sql, [agentId]);
+
+  return { consultations };
 };
 export const acceptConsultation = async () => {};

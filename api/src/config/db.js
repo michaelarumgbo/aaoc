@@ -9,9 +9,9 @@ const pool = new Pool({
       : false,
 });
 
-pool.on("connect", () => {
-  console.log("Connection established with the Database");
-});
+// pool.on("connect", () => {
+//   console.log("Connection established with the Database");
+// });
 
 pool.on("remove", () => {
   console.log("Connection with the Database ended");

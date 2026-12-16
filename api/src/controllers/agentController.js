@@ -23,3 +23,12 @@ export const getConsultationController = async (req, res) => {
     .status(STATUS_CODES.SUCCESS)
     .json({ message: "Request successful", consultation });
 };
+
+// get consultations
+export const getAllConsultationController = async (req, res) => {
+  const { consultations } = await agentService.getAllConsultations(req.user.id);
+
+  res
+    .status(STATUS_CODES.SUCCESS)
+    .json({ message: "Request successful", consultations });
+};
