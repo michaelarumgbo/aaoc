@@ -1,3 +1,12 @@
+things I want to achieve
+Rate limiting
+Background job
+CI/CD pipelining
+Caching
+Containerization with docker and kubernates
+Observability
+Disaster Recovery
+
 Agent rating
 Admin Pages
 
