@@ -67,7 +67,7 @@ const base = [
     "Management of residential and commercial properties, including tenant relations, maintenance, and property administration.",
   ],
   [
-    "Realtor Services",
+    "Realtor",
     "Real Estate",
     "Assistance with buying, selling, leasing, and renting residential and commercial properties.",
   ],
@@ -92,7 +92,7 @@ const base = [
     "Legal advice and representation on property ownership, title verification, conveyancing, land disputes, and transactions.",
   ],
   [
-    "Criminal and Civil Law",
+    "Criminal/Civil Law",
     "Legal Services",
     "Legal representation and advisory services in criminal proceedings and civil disputes.",
   ],
@@ -113,12 +113,12 @@ const base = [
   ],
 
   [
-    "NDPC Registration",
+    "NDPC Registration (Nigeria Data Protection Commission)",
     "Regulatory Registration",
     "Assistance with Nigeria Data Protection Commission registration and applicable data protection compliance requirements.",
   ],
   [
-    "SCUML Registration",
+    "SCUML (Special Control Unit Against Money Laundering)",
     "Regulatory Registration",
     "Assistance with registration with the Special Control Unit Against Money Laundering and related compliance requirements.",
   ],
@@ -128,17 +128,17 @@ const base = [
     "Register and protect your brand name, logo, or other eligible trademark with the appropriate authority.",
   ],
   [
-    "NSITF Registration",
+    "NSITF (Nigeria Social Insurance Trust Fund)",
     "Regulatory Registration",
     "Assistance with registration and compliance with the Nigeria Social Insurance Trust Fund.",
   ],
   [
-    "ITF Registration",
+    "ITF (Industrial Training Fund)",
     "Regulatory Registration",
     "Assistance with Industrial Training Fund registration and applicable employer compliance requirements.",
   ],
   [
-    "PENCOM Registration",
+    "PENCOM (National Pension Commission)",
     "Regulatory Registration",
     "Assistance with National Pension Commission registration and applicable pension compliance requirements.",
   ],

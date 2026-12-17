@@ -45,6 +45,7 @@ async function submit() {
   if (!ok || Object.keys(errors).length) return;
   loading.value = true;
   try {
+    console.log({ ...form })
     const d = unwrap(await createBooking({ ...form }));
     result.value = d.booking;
     toast.success("Booking request sent.");
