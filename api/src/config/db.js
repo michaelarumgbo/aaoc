@@ -13,9 +13,9 @@ const pool = new Pool({
 //   console.log("Connection established with the Database");
 // });
 
-pool.on("remove", () => {
-  console.log("Connection with the Database ended");
-});
+// pool.on("remove", () => {
+//   console.log("Connection with the Database ended");
+// });
 
 pool.on("error", (err, client) => {
   console.log("Unexpected error on idle client", err);

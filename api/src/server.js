@@ -11,17 +11,20 @@ dotenv.config();
 const port = process.env.PORT || 4000;
 
 const startServer = async () => {
-  try {
-    await pool.query("SELECT 1");
-    // if ((await redis.ping()) !== "PONG") {
-    //   throw new Error("Redis is not online");
-    // }
-    return app.listen(port, () => {
-      console.log(`Server is running on PORT: ${port}`);
+  pool
+    .query("SELECT 1")
+    .then(() => {
+      console.log("Database pool active");
+    })
+    .catch((error) => {
+      console.log("Error with db:", error);
     });
-  } catch (error) {
-    console.log("Error Starting Server:", error.message);
-  }
+  // if ((await redis.ping()) !== "PONG") {
+  //   throw new Error("Redis is not online");
+  // }
+  return app.listen(port, () => {
+    console.log(`Server is running on PORT: ${port}`);
+  });
 };
 
 const expressServer = await startServer();
