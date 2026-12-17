@@ -1,32 +1,96 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @theme {
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono2: 'IBM Plex Mono', ui-monospace, monospace;
-  --color-cream: #EFEDE5; --color-paper: #FBFAF6; --color-line: #D6D1C0; --color-muted: #6B6558;
-  --color-navy: #101E2B; --color-gold: #A9834B; --color-gold-light: #C9A467; --color-forest: #1E3B32;
+  --color-cream: #efede5;
+  --color-paper: #fbfaf6;
+  --color-line: #d6d1c0;
+  --color-muted: #6b6558;
+  --color-navy: #101e2b;
+  --color-gold: #a9834b;
+  --color-gold-light: #c9a467;
+  --color-forest: #1e3b32;
   /* remap the generic tokens used across the app to this palette */
-  --color-blue-600: #101E2B; --color-blue-700: #1B2D3F; --color-blue-500: #A9834B; --color-blue-100: #F1E8D3;
-  --color-gray-100: #E7E4D8; --color-gray-200: #D6D1C0; --color-gray-300: #D6D1C0; --color-gray-500: #6B6558; --color-gray-800: #1B1B18;
+  --color-blue-600: #101e2b;
+  --color-blue-700: #1b2d3f;
+  --color-blue-500: #a9834b;
+  --color-blue-100: #f1e8d3;
+  --color-gray-100: #e7e4d8;
+  --color-gray-200: #d6d1c0;
+  --color-gray-300: #d6d1c0;
+  --color-gray-500: #6b6558;
+  --color-gray-800: #1b1b18;
   --animate-marquee: marquee 38s linear infinite;
   --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
-  --animate-seal-in: seal-in 0.9s cubic-bezier(.2,.8,.2,1) both;
-  @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-  @keyframes pulse-ring { 0% { transform: scale(.8); opacity: .9 } 100% { transform: scale(1.8); opacity: 0 } }
-  @keyframes seal-in { from { opacity: 0; transform: translate(-50%,-50%) rotate(-30deg) scale(1.4) } to { opacity: 1; transform: translate(-50%,-50%) rotate(-10deg) scale(1) } }
+  --animate-seal-in: seal-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+  @keyframes seal-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-30deg) scale(1.4);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(-10deg) scale(1);
+    }
+  }
 }
 @layer base {
-  body { @apply bg-cream font-body text-gray-800 antialiased; }
-  h1, h2, h3 { @apply font-display text-navy; }
-  :focus-visible { outline: 2px solid #A9834B; outline-offset: 2px; }
+  body {
+    @apply bg-cream font-body text-gray-800 antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-navy;
+  }
+  :focus-visible {
+    outline: 2px solid #a9834b;
+    outline-offset: 2px;
+  }
 }
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
-  .btn-primary, .btn-danger { @apply bg-navy text-cream hover:bg-gold; }
-  .btn-gold { @apply bg-gold text-white hover:brightness-110; }
-  .btn-ghost { @apply border border-line bg-transparent text-navy hover:border-gold hover:text-gold; }
-  .card { @apply bg-paper border border-line; }
-  .card-hover { @apply transition-colors hover:bg-white; }
-  .input { @apply w-full border border-line bg-white px-3.5 py-3 text-[14.5px] text-gray-800 placeholder:text-gray-500 focus:outline-none focus:border-gold; }
-  .eyebrow { @apply font-mono2 text-[11.5px] font-medium uppercase tracking-[0.14em] text-forest; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary,
+  .btn-danger {
+    @apply bg-navy text-cream hover:bg-gold;
+  }
+  .btn-gold {
+    @apply bg-gold text-white hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply border border-line bg-transparent text-navy hover:border-gold hover:text-gold;
+  }
+  .card {
+    @apply bg-paper border border-line;
+  }
+  .card-hover {
+    @apply transition-colors hover:bg-white;
+  }
+  .input {
+    @apply w-full border border-line bg-white px-3.5 py-3 text-[14.5px] text-gray-800 placeholder:text-gray-500 focus:outline-none focus:border-gold;
+  }
+  .eyebrow {
+    @apply font-mono2 text-[11.5px] font-medium uppercase tracking-[0.14em] text-forest;
+  }
 }
