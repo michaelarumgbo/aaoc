@@ -53,7 +53,7 @@ async function seedDB() {
         ('TIN Application'),
         ('Filing of Annual Returns'),
         ('Other CAC Filing'),
-        ('Legal Services'),
+        ('General Legal Services'),
         ('Real Estate Consultancy'),
         ('Property Management'),
         ('Realtor'),
