@@ -11,7 +11,25 @@ const marquee = [
   'Tax Clearance Certificate',
   'TIN Application',
   'Annual Returns',
-]
+  'General Legal Services',
+  'Real Estate Consultancy',
+  'Property Management',
+  'Realtor Services',
+  'Oil and Gas Law',
+  'Entertainment Law',
+  'Family Law',
+  'Property Law',
+  'Criminal and Civil Law',
+  'Election Petition',
+  'Immigration Law',
+  'Commercial Law',
+  'NDPC Registration',
+  'SCUML Registration',
+  'Trademark Registration',
+  'NSITF Registration',
+  'ITF Registration',
+  'PenCom Registration'
+];
 const marqueeLoop = [...marquee, ...marquee]
 const steps = [
   {
