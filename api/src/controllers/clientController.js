@@ -16,7 +16,7 @@ export const createConsultationController = async (req, res) => {
     signed: true,
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "none",
   });
   res
     .status(STATUS_CODES.CREATED)
