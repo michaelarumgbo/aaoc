@@ -2,7 +2,34 @@
 import ServiceGrid from '../../components/public/ServiceGrid.vue'
 import { useUi } from '../../stores/ui'
 const ui = useUi()
-const marquee = ['Company Registration', 'Business Name Registration', 'Foundation / NGO Registration', 'Club Registration', 'Association Registration', 'Tax Clearance Certificate', 'TIN Application', 'Annual Returns']
+const marquee = [
+  'Company Registration',
+  'Business Name Registration',
+  'Foundation / NGO Registration',
+  'Club Registration',
+  'Association Registration',
+  'Tax Clearance Certificate',
+  'TIN Application',
+  'Annual Returns',
+  'General Legal Services',
+  'Real Estate Consultancy',
+  'Property Management',
+  'Realtor Services',
+  'Oil and Gas Law',
+  'Entertainment Law',
+  'Family Law',
+  'Property Law',
+  'Criminal and Civil Law',
+  'Election Petition',
+  'Immigration Law',
+  'Commercial Law',
+  'NDPC Registration',
+  'SCUML Registration',
+  'Trademark Registration',
+  'NSITF Registration',
+  'ITF Registration',
+  'PenCom Registration'
+];
 const marqueeLoop = [...marquee, ...marquee]
 const steps = [
   { num: '01', title: 'Consult', desc: 'Tell us what you’re registering. We confirm eligibility and the exact documents required.' },
