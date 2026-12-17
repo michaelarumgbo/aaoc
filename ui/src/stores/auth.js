@@ -18,7 +18,12 @@ export const useAuth = defineStore('auth', () => {
     try {
       setUser(await svc.me())
     } catch {
-      user.value = null
+      try {
+        await svc.refresh()
+        setUser(await svc.me())
+      } catch {
+        user.value = null
+      }
     }
     ready.value = true
   }

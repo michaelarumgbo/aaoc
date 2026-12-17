@@ -47,9 +47,9 @@ onMounted(load)
   <State class="card mt-6" :loading="loading" :error="error" @retry="load">
     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <div v-for="c in cards" :key="c.l" class="card flex items-center gap-4 p-5">
-        <span class="flex h-10 w-10 items-center justify-center rounded-md bg-navy"
-          ><component :is="c.i" class="h-5 w-5 text-gold"
-        /></span>
+        <span class="flex h-10 w-10 items-center justify-center rounded-md bg-navy">
+          <component :is="c.i" class="h-5 w-5 text-gold" />
+        </span>
         <div>
           <p class="text-2xl font-semibold">{{ c.v }}</p>
           <p class="text-sm text-gray-500">{{ c.l }}</p>
