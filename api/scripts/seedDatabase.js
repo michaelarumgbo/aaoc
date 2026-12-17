@@ -52,7 +52,25 @@ async function seedDB() {
         ('Tax Clearance Registration'),
         ('TIN Application'),
         ('Filing of Annual Returns'),
-        ('Other CAC Filing');
+        ('Other CAC Filing'),
+        ('Legal Services'),
+        ('Real Estate Consultancy'),
+        ('Property Management'),
+        ('Realtor'),
+        ('Oil and Gas Law'),
+        ('Entertainment Law'),
+        ('Family Law'),
+        ('Property Law'),
+        ('Criminal/Civil Law'),
+        ('Election Petition'),
+        ('Immigration Law'),
+        ('Commercial Law'),
+        ('NDPC Registration (Nigeria Data Protection Commission)'),
+        ('SCUML Registration (Special Control Unit Against Money Laundering)'),
+        ('Trademark Registration'),
+        ('NSITF (Nigeria Social Insurance Trust Fund)'),
+        ('ITF (Industrial Training Fund)'),
+        ('PENCOM (National Pension Commission)');
       `;
 
         const { rowCount } = await client.query(serviceQuery);
