@@ -81,6 +81,7 @@ export const getClosedConsultations = async () => {
         INNER JOIN services AS s
         ON c.service_id = s.id
         WHERE c.status = $1
+        ORDER BY c.updated_at DESC
     `;
   const { rows: consultations } = await pool.query(sql, ["closed"]);
 

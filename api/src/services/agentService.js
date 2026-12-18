@@ -1,4 +1,5 @@
 import pool from "../config/db.js";
+import { NotFoundError } from "../error.js";
 
 export const closeConsultation = async (consultationId, agentId) => {
   const client = await pool.connect();
@@ -50,7 +51,7 @@ export const getConsultation = async (consultationId, agentId) => {
         client.id AS client_id,
         client.firstname AS client_firstname,
         client.lastname AS client_lastname,
-        s.service AS service
+        s.service AS service,
         c.status AS status
         FROM consultations AS c
         INNER JOIN users AS client
@@ -90,7 +91,7 @@ export const getAllConsultations = async (agentId) => {
     INNER JOIN users AS client
       ON c.client_id = client.id
     WHERE c.staff_id = $1
-    ORDER BY created_at DESC
+    ORDER BY c.created_at DESC
   `;
   const { rows: consultations } = await pool.query(sql, [agentId]);
 

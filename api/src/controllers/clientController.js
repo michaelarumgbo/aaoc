@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import * as clientService from "../services/clientService.js";
 import { STATUS_CODES } from "../constants.js";
 import { clearCookie, newSessionId } from "../utils/functions.js";
+import { consultationClosed } from "../sockets/dispatcher.js";
 
 // create consultation
 export const createConsultationController = async (req, res) => {
@@ -15,7 +16,7 @@ export const createConsultationController = async (req, res) => {
     maxAge: 24 * 60 * 60 * 1000,
     signed: true,
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: true,
     sameSite: "none",
   });
   res
@@ -39,6 +40,14 @@ export const getConsultationController = async (req, res) => {
     req.clientId,
   );
 
+  if (consultation.status == "closed") {
+    clearCookie(res, "sessionId");
+
+    return res
+      .status(STATUS_CODES.SUCCESS)
+      .json({ message: "Consultation has been closed" });
+  }
+
   res
     .status(STATUS_CODES.SUCCESS)
     .json({ message: "Request successful", consultation });
@@ -50,6 +59,9 @@ export const closeConsultationController = async (req, res) => {
     req.consultationId,
     req.clientId,
   );
+
+  // withdraw live offers (if no agent yet) and tell everyone in the room
+  await consultationClosed(req.app.get("io"), req.consultationId);
 
   clearCookie(res, "sessionId");
 

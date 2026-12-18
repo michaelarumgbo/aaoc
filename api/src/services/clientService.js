@@ -18,7 +18,7 @@ export const createConsultation = async ({
   //  check if client exists
   const clientExists = await pool.query(
     `
-        SELECT * FROM users WHERE email = $1 AND role = $2;
+        SELECT id, firstname, lastname, status, role FROM users WHERE email = $1 AND role = $2;
     `,
     [email, "client"],
   );
@@ -82,7 +82,12 @@ export const createConsultation = async ({
     }
   }
 
-  return { client: client, id: consultation.rows[0].id, service: service };
+  return {
+    client: client,
+    id: consultation.rows[0].id,
+    service: service,
+    status: "open",
+  };
 };
 
 export const getConsultation = async (consultationId, clientId) => {
@@ -91,7 +96,6 @@ export const getConsultation = async (consultationId, clientId) => {
     `
         SELECT
         c.id as id,
-        client.id AS client_id,
         staff.id AS staff_id,
         staff.firstname AS staff_firstname,
         staff.lastname AS staff_lastname,
@@ -114,6 +118,12 @@ export const getConsultation = async (consultationId, clientId) => {
 
   const consultation = consultationRow[0];
 
+  // get client
+  const { rows: client } = await pool.query(
+    `SELECT id, firstname, lastname, role, email FROM users WHERE id = $1 and status = 'active'`,
+    [clientId],
+  );
+
   // get messages
   const msgQuery = `
     SELECT id, sender_id, message, created_at FROM messages WHERE consultation_id = $1 ORDER BY created_at ASC
@@ -121,7 +131,7 @@ export const getConsultation = async (consultationId, clientId) => {
 
   const { rows: msgRows } = await pool.query(msgQuery, [consultation.id]);
 
-  return { ...consultation, messages: msgRows };
+  return { ...consultation, messages: msgRows, client: client[0] };
 };
 
 export const closeConsultation = async (consultationId, clientId) => {

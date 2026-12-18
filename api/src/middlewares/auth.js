@@ -21,9 +21,26 @@ export const authMiddleware = async (req, res, next) => {
 export const authRefreshMiddleware = async (req, res, next) => {
   const refreshToken = req.signedCookies.refreshToken;
   if (!refreshToken) throw new UnAuthourizedError("Tokens are required");
-  const payload = jwt.verify(refreshToken, refreshSecret); // throws error via errorMiddleware
+  let payload;
+  try {
+    payload = jwt.verify(refreshToken, refreshSecret);
+  } catch (error) {
+    clearCookie(res, "accessToken");
+    clearCookie(res, "refreshToken");
+    throw error; // throws error via errorMiddleware
+  }
   const hashedRefreshToken = hashToken(refreshToken);
-  const { user } = await getMe(payload.id, hashedRefreshToken);
+  let user;
+  try {
+    const data = await getMe(payload.id, hashedRefreshToken);
+    user = data.user;
+  } catch (error) {
+    if (error instanceof BaseError) {
+      clearCookie(res, "accessToken");
+      clearCookie(res, "refreshToken");
+    }
+    throw error;
+  }
   req.user = user;
   next();
 };

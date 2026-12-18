@@ -1,4 +1,6 @@
 import * as agentService from "../services/agentService.js";
+import { STATUS_CODES } from "../constants.js";
+import { consultationClosed } from "../sockets/dispatcher.js";
 
 // close consultation
 export const closeConsultationController = async (req, res) => {
@@ -7,6 +9,7 @@ export const closeConsultationController = async (req, res) => {
     consultationId,
     req.user.id,
   );
+  await consultationClosed(req.app.get("io"), consultationId);
 
   res.status(STATUS_CODES.SUCCESS).json({ message });
 };

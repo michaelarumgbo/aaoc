@@ -12,3 +12,6 @@ export const STATUS_CODES = {
 };
 
 export const BCRYPT_SALT_ROUNDS = 13;
+
+export const MAX_OPEN_CONSULTATIONS = 3;
+export const OFFER_TTL_MS = Number(process.env.OFFER_TTL_MS) || 3 * 60 * 1000;

@@ -22,3 +22,7 @@ add email handler for sending emails after booking, when time approaches for boo
 handle race condition for closing
 handle race condition for agent accepting
 clear all offers when a client closes a consultation before an agent is assigned
+
+
+socket auth
+cross messaging

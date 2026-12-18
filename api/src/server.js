@@ -4,6 +4,7 @@ import { Server } from "socket.io";
 import app from "./app.js";
 import pool from "./config/db.js";
 import { socketHandlers } from "./sockets/socket.js";
+import { clearStaleOffers } from "./sockets/dispatcher.js";
 // import redis from "./config/redis.js";
 
 dotenv.config();
@@ -39,3 +40,4 @@ const io = new Server(expressServer, {
 
 app.set("io", io);
 socketHandlers(io);
+await clearStaleOffers().catch((e) => console.log("Clear stale offers", e));
