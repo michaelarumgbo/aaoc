@@ -88,8 +88,7 @@ const why = [
           Get registered.<br />Stay <em class="font-medium italic text-gold">compliant.</em><br />Operate with proof.
         </h1>
         <p v-reveal class="mt-5 max-w-120 text-[17.5px] leading-relaxed text-muted">
-          AACO handles company incorporation, NGO and association registration, tax clearance, TIN,
-          and annual returns: every certificate your business needs, filed correctly the first time.
+          AACO – ARUMGBO, ARUMGBO & CO delivers trusted legal counsel, corporate services, and regulatory compliance solutions. From business incorporation to legal advisory and representation, we provide the expertise you need to navigate complex legal matters with confidence.
         </p>
         <div v-reveal class="mt-8 flex flex-wrap gap-3.5">
           <RouterLink to="/consultation/new" class="btn btn-primary px-6 py-3.5">Get Consultation</RouterLink>
