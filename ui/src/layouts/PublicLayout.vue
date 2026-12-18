@@ -84,10 +84,10 @@ const links = [
           class="grid gap-10 border-b border-cream/10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]"
         >
           <div>
-            <div class="mb-3.5 font-display text-xl font-semibold text-cream">AACO</div>
+            <div class="mb-3.5 font-display text-xl font-semibold text-cream">AACO - ARUMGBO, ARUMGBO & CO</div>
             <p class="max-w-70 text-sm leading-relaxed">
-              Company registration and CAC/FIRS filing agents based in Abuja, Nigeria. We handle the
-              paperwork so you can run the business.
+              Your trusted legal partner in Abuja, Nigeria. We provide expert legal counsel, corporate services, 
+              and regulatory compliance solutions tailored to individuals and businesses.
             </p>
           </div>
           <div>
