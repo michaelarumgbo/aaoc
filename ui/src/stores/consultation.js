@@ -21,6 +21,7 @@ export const useConsultation = defineStore('consultation', () => {
         status: current.value?.status || 'open',
         ...d.consultation,
       }
+      console.log(d.consultation)
     } finally {
       loading.value = false
     }
