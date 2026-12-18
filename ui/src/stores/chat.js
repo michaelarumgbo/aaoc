@@ -32,7 +32,7 @@ export const useChat = defineStore('chat', () => {
 
   const closed = computed(() => consultation.value?.status === 'closed')
   const selfId = computed(() =>
-    role.value === 'client' ? consultation.value?.client.id : useAuth().user?.id,
+    role.value === 'client' ? consultation.value?.client?.id : useAuth().user?.id,
   )
   const timeline = computed(() => [...messages.value, ...pending.value])
   const canSend = computed(() => connected.value && !closed.value)
