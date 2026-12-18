@@ -61,7 +61,6 @@ socket.on('session:expired', () => {
 })
 
 socket.on('connect', () => {
-  console.log("connected")
   refreshedOnce = false
 })
 
