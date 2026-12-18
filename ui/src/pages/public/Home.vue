@@ -201,7 +201,7 @@ const why = [
   <section id="why" class="py-16 md:py-24">
     <div class="mx-auto max-w-295 px-5 sm:px-8">
       <div v-reveal class="mb-9 max-w-160">
-        <div class="eyebrow">WHY AACO</div>
+        <div class="eyebrow">WHY AACO - ARUMGBO, ARUMGBO & CO</div>
         <h2 class="mt-3 text-[28px] font-semibold leading-tight sm:text-[36px] lg:text-[40px]">
           Paperwork you don’t have to worry about
         </h2>
