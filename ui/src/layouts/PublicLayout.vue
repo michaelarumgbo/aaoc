@@ -128,7 +128,7 @@ const links = [
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-6 text-[12.5px]">
-          <span>© {{ new Date().getFullYear() }} AACO. All rights reserved.</span
+          <span>© {{ new Date().getFullYear() }} AACO - ARUMGBO, ARUMGBO & CO. All rights reserved.</span
           ><span>Registered with the Corporate Affairs Commission, Nigeria.</span>
         </div>
       </div>
