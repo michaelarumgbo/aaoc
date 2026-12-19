@@ -2,6 +2,8 @@ import jwt from "jsonwebtoken";
 import { UnAuthourizedError } from "../error.js";
 import { getMe } from "../services/authService.js";
 import { hashToken } from "../utils/functions.js";
+import { clearCookie } from "../utils/functions.js";
+import { BaseError } from "../error.js";
 
 const accessSecret = process.env.JWT_ACCESS_SECRET;
 const refreshSecret = process.env.JWT_REFRESH_SECRET;

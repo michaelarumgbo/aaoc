@@ -112,7 +112,7 @@ export const createBookingSchema = z.object({
     .time()
     .refine(
       (time) => time >= "08:00" && time <= "16:00",
-      "Booking time must be between 08:00 AM and 05:00 PM",
+      "Booking time must be between 08:00 AM and 04:00 PM",
     ),
   platform: z.enum(["meet", "zoom", "skype"], "Platform is required"),
 });

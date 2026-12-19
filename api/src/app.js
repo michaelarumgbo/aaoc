@@ -30,8 +30,8 @@ const base_url = "/v1";
 app.get(`${base_url}/health`, async (req, res) => {
   const uptime = {
     days: Math.floor(process.uptime() / 86400),
-    hrs: Math.floor((process.uptime() % 3600) / 60),
-    mins: Math.floor((process.uptime() % 86400) / 3600),
+    hrs: Math.floor((process.uptime() % 86400) / 3600),
+    mins: Math.floor((process.uptime() % 3600) / 60),
     seconds: Math.floor(process.uptime() % 60),
   };
 
