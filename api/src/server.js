@@ -41,3 +41,45 @@ const io = new Server(expressServer, {
 app.set("io", io);
 socketHandlers(io);
 await clearStaleOffers().catch((e) => console.log("Clear stale offers", e));
+
+// graceful shutdown
+let isShuttingDown = false;
+
+const shutdown = async (signal) => {
+  if (isShuttingDown) return;
+
+  isShuttingDown = true;
+
+  console.log(`${signal} signal recieved. Shutting down gracefully`);
+
+  const forceShutdown = setTimeout(() => {
+    console.error("Shutdown timeout, Forcing Closure....");
+
+    expressServer.closeAllConnections();
+  }, 10000);
+
+  forceShutdown.unref();
+
+  expressServer.close(async (error) => {
+    clearTimeout(forceShutdown);
+    try {
+      if (error) throw error;
+
+      console.log("Express server closed");
+      await pool.end;
+      await redis.quit();
+
+      console.log("All connections closed successfully");
+
+      process.exit(0);
+    } catch (error) {
+      console.log("Error durring shutdown:", error);
+      process.exit(1);
+    }
+  });
+
+  expressServer.closeAllConnections();
+};
+
+process.on("SIGINT", () => shutdown("SIGINT"));
+process.on("SIGTERM", () => shutdown("SIGTERM"));
