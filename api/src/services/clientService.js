@@ -5,6 +5,7 @@ import {
   NotFoundError,
   UnProcessableEntityError,
 } from "../error.js";
+import { bookingQueue } from "../queues/bookingQueue.js";
 
 export const createConsultation = async ({
   firstname,
@@ -206,7 +207,7 @@ export const createBooking = async ({
     `
       INSERT INTO bookings (email, firstname, lastname, service_id, booking_date, booking_time, platform)
       VALUES ($1, $2, $3, $4, $5, $6, $7)
-      RETURNING email, firstname, lastname, booking_date, booking_time, platform
+      RETURNING id, email, firstname, lastname, booking_date, booking_time, platform
     `,
     [
       email,
@@ -218,6 +219,17 @@ export const createBooking = async ({
       platform,
     ],
   );
+
+  const bookingId = booking[0].id;
+  await bookingQueue.add(`booking-email`, {
+    firstname,
+    service,
+    booking_date,
+    booking_time,
+    platform,
+    clientEmail: email,
+    bookingId: bookingId,
+  });
 
   return { ...booking[0], service: service };
 };

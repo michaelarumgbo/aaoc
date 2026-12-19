@@ -4,7 +4,7 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 
-// import redis from "./config/redis.js";
+import redis from "./config/redis.js";
 import pool from "./config/db.js";
 import { NotFoundError } from "./error.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
@@ -50,12 +50,10 @@ app.get(`${base_url}/health`, async (req, res) => {
     pg_response = "unhealthy";
   }
   start = performance.now();
-  // later when I start using redis
-  const redis_response = "healthy";
-  // const redis_response =
-  //   (await redis.ping()) === "PONG" ? "healthy" : "unhealthy";
-  // end = performance.now();
-  // const redis_response_time = (end - start).toFixed(2);
+  const redis_response =
+    (await redis.ping()) === "PONG" ? "healthy" : "unhealthy";
+  end = performance.now();
+  const redis_response_time = (end - start).toFixed(2);
   return res.status(200).json({
     status:
       redis_response == pg_response && redis_response == "healthy"
@@ -71,10 +69,10 @@ app.get(`${base_url}/health`, async (req, res) => {
         status: pg_response,
         responsTime: `${pg_response_time}ms`,
       },
-      // redis: {
-      //   status: redis_response,
-      //   responsTime: `${redis_response_time}ms`,
-      // },
+      redis: {
+        status: redis_response,
+        responsTime: `${redis_response_time}ms`,
+      },
     },
   });
 });

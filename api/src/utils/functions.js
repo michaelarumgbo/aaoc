@@ -37,3 +37,4 @@ export const clearCookie = (res, name) =>
   });
 
 export const generatePassword = () => crypto.randomBytes(4).toString("hex");
+export const generateRef = () => crypto.randomBytes(8).toString("hex");
